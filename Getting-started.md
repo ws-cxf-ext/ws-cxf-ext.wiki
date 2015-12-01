@@ -13,7 +13,7 @@
 ```xml
 <repository>
     <id>ws-cxf-ext-mvn-repo</id>
-    <url>https://raw.github.com/jeasyrules/jeasyrules-core/mvn-repo/</url>
+    <url>https://raw.github.com/ws-cxf-ext/ws-cxf-ext/mvn-repo/</url>
     <snapshots>
         <enabled>true</enabled>
         <updatePolicy>always</updatePolicy>
