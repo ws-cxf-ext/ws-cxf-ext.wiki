@@ -20,6 +20,6 @@ You may obtain a copy of the License at [http://www.apache.org/licenses/LICENSE-
 
 # See also
 
-* [WS CXF EXT download page](http://ws-cxf-ext.github.io/jeasyrules-core/)
+* [WS CXF EXT download page](http://ws-cxf-ext.github.io/ws-cxf-ext/)
 * [Getting started](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started)
 * [Contributions](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Contributions)
