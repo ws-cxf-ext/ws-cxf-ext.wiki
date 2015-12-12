@@ -10,10 +10,10 @@
         - [Declaring clients] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#declaring-clients)
         - [Importing server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
         - [Attach server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
-    + [Spring client configuration] ()
-        - [Declaring clients] ()
-        - [Importing client interceptors] ()
-        - [Attach client interceptors] ()
+    + [Spring client configuration] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#spring-server-configuration)
+        - [Client application properties] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#client-application-properties)
+        - [Importing client interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-client-interceptors)
+        - [Attach client interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#attach-client-interceptors)
 
 # Installation with maven
 
