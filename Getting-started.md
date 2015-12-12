@@ -6,7 +6,9 @@
     + [Maven dependency](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#maven-dependency)
 * [How to use](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#how-to-use)
     + [Spring server configuration](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#spring-server-configuration)
-        - [Server application properties] ()
+        - [Server application properties] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#server-application-properties)
+        - [Declaring clients] ()
+        - [Attach server interceptors] ()
 
 # Installation with maven
 
