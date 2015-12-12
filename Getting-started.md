@@ -5,6 +5,7 @@
     + [Maven repository](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#maven-repository)
     + [Maven dependency](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#maven-dependency)
 * [How to use](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#how-to-use)
+    + [Spring server configuration](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#spring-server-configuration)
 
 # Installation with maven
 
