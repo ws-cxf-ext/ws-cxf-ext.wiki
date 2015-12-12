@@ -35,6 +35,13 @@
 
 ## Spring server configuration
 
+### Server application properties
+
+```
+ws.disable.auth=false
+ws.env.auth=production
+```
+
 ### Declaring clients
 
 Warn : the name of the CustomBasicAuth is important.
