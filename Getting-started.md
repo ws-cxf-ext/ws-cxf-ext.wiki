@@ -32,3 +32,120 @@
 ```
 
 # How to use
+
+## Spring server configuration
+
+### Declaring client which can access on the different Restful/HTTP WS methods
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:jaxrs="http://cxf.apache.org/jaxrs" xmlns:http-conf="http://cxf.apache.org/transports/http/configuration"
+    xmlns:cxf="http://cxf.apache.org/core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:jaxws="http://cxf.apache.org/jaxws" xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://cxf.apache.org/jaxrs http://cxf.apache.org/schemas/jaxrs.xsd
+        http://cxf.apache.org/transports/http/configuration http://cxf.apache.org/schemas/configuration/http-conf.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+        http://cxf.apache.org/core http://cxf.apache.org/schemas/core.xsd">
+
+    <bean id="exceptionServuceWichIsAlsoOpenToClient3" class="org.ws.cxf.ext.auth.ExceptionAuth">
+        <property name="pattern" value="/serviceWhichIsOpenToClient3" />
+        <property name="appids">
+            <list>
+                <value>client1-readandwrite-secret</value>
+            	<value>client2-readonly-secret</value>
+                <value>client3-onlyoneservice-secret</value>
+            </list>
+        </property>
+    </bean>
+    
+    <bean id="exceptionServiceWichIsNotAuthentified" class="org.ws.cxf.ext.auth.ExceptionAuth">
+        <property name="pattern" value="/serviceWichIsNotAuthentified" />
+        <property name="disable" value="true" />
+    </bean>
+
+    <bean id="authGet" class="org.ws.cxf.ext.auth.CustomBasicAuth">
+        <property name="method" value="GET" />
+        <property name="appids">
+            <list>
+                <value>client1-readandwrite-secret</value>
+            	<value>client2-readonly-secret</value>
+            </list>
+        </property>
+
+        <property name="exceptions">
+            <list>
+                <ref bean="exceptionServuceWichIsAlsoOpenToClient3" />
+                <ref bean="exceptionServiceWichIsNotAuthentified" />
+            </list>
+        </property>
+    </bean>
+
+    <bean id="authPost" class="org.ws.cxf.ext.auth.CustomBasicAuth">
+        <property name="method" value="POST" />
+        <property name="appids">
+            <list>
+                <value>client1-readandwrite-secret</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="authPut" class="org.ws.cxf.ext.auth.CustomBasicAuth">
+        <property name="method" value="PUT" />
+        <property name="appids">
+            <list>
+                <value>client1-readandwrite-secret</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="authDelete" class="org.ws.cxf.ext.auth.CustomBasicAuth">
+        <property name="method" value="DELETE" />
+        <property name="appids">
+            <list>
+                <value>client1-readandwrite-secret</value>
+            </list>
+        </property>
+    </bean>
+</beans>
+```
+
+### Importing server interceptors
+
+```xml
+<import resource="ws-cxf-ext-server-context.xml" />
+```
+
+### Attach server interceptors
+
+```xml
+<jaxrs:server id="restContainer" address="/">
+    <jaxrs:serviceBeans>
+        <ref bean="serviceWhichIsOpenToClient3" />
+        <ref bean="serviceWichIsNotAuthentified" />
+        <ref bean="otherService" />
+     </jaxrs:serviceBeans>
+
+     <jaxrs:extensionMappings>
+         <entry key="json" value="application/json" />
+     </jaxrs:extensionMappings>
+
+    <jaxrs:providers>
+        <bean class="com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider" />
+        <bean class="com.fasterxml.jackson.jaxrs.xml.JacksonJaxbXMLProvider" />
+        <bean class="org.ws.cxf.ext.utils.others.CalendarProvider" />
+        <bean class="org.ws.cxf.ext.utils.others.ExceptionHandler" />
+    </jaxrs:providers>
+    <jaxrs:features>
+    </jaxrs:features>
+    <jaxrs:inInterceptors>
+        <ref bean="authSrvIn" />
+        <ref bean="logSrvIn" />
+    </jaxrs:inInterceptors>
+    <jaxrs:outInterceptors>
+        <ref bean="authSrvOut" />
+        <ref bean="logSrvOut" />
+    </jaxrs:outInterceptors>
+</jaxrs:server>
+```
