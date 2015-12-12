@@ -6,6 +6,7 @@
     + [Maven dependency](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#maven-dependency)
 * [How to use](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#how-to-use)
     + [Spring server configuration](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#spring-server-configuration)
+        - [Server application properties] ()
 
 # Installation with maven
 
@@ -38,6 +39,9 @@
 
 ### Server application properties
 
+Note : this variables aren't mandatory (by default, the environment is "dev" and the authentification is enabled).
+The name of variable are significant.
+
 ```
 ws.disable.auth=false
 ws.env.auth=production
@@ -45,7 +49,7 @@ ws.env.auth=production
 
 ### Declaring clients
 
-Warn : the name of the CustomBasicAuth is important.
+Note : the names of the CustomBasicAuth's beans are significant.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
