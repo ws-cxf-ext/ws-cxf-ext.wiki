@@ -7,8 +7,9 @@
 * [How to use](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#how-to-use)
     + [Spring server configuration](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#spring-server-configuration)
         - [Server application properties] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#server-application-properties)
-        - [Declaring clients] ()
-        - [Attach server interceptors] ()
+        - [Declaring clients] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#declaring-clients)
+        - [Importing server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
+        - [Attach server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
 
 # Installation with maven
 
