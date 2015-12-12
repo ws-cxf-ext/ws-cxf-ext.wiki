@@ -10,6 +10,10 @@
         - [Declaring clients] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#declaring-clients)
         - [Importing server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
         - [Attach server interceptors] (https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-server-interceptors)
+    + [Spring client configuration] ()
+        - [Declaring clients] ()
+        - [Importing client interceptors] ()
+        - [Attach client interceptors] ()
 
 # Installation with maven
 
@@ -43,7 +47,7 @@
 ### Server application properties
 
 Note : this variables aren't mandatory (by default, the environment is "dev" and the authentification is enabled).
-The name of variable are significant.
+The names of variables are significant.
 
 ```
 ws.disable.auth=false
@@ -136,6 +140,9 @@ Note : the names of the CustomBasicAuth's beans are significant.
 
 ### Attach server interceptors
 
+
+Note : the names of the interceptors beans are significant.
+
 ```xml
 <jaxrs:server id="restContainer" address="/">
     <jaxrs:serviceBeans>
@@ -165,4 +172,47 @@ Note : the names of the CustomBasicAuth's beans are significant.
         <ref bean="logSrvOut" />
     </jaxrs:outInterceptors>
 </jaxrs:server>
+```
+
+## Spring client configuration
+
+### Client application properties
+
+Note : the environment variable isn't mandatory (by default, the environment is "dev" and the authentification is enabled).
+The names of variables are significant.
+
+```
+ws.appid.auth=client1-readandwrite-secret
+ws.env.auth=production
+```
+
+### Importing client interceptors
+
+```xml
+<import resource="ws-cxf-ext-client-context.xml" />
+```
+
+### Attach client interceptors
+
+Note : the names of the interceptors and handlers beans are significant.
+
+```xml
+<jaxrs:client id="demoMemberServiceWebClient" address="http://yourservice.com/api" serviceClass="your.service.ServiceClas">
+    <jaxrs:headers>
+        <entry key="Accept" value="application/json" />
+    </jaxrs:headers>
+    <jaxrs:providers>
+        <ref bean="jaxrsJsonProvider" />
+        <ref bean="jaxrsCalendarProvider" />
+        <ref bean="responseExceptionHandler" />
+    </jaxrs:providers>
+    <jaxrs:outInterceptors>
+        <ref bean="authCltOut" />
+        <ref bean="logCltOut" />
+    </jaxrs:outInterceptors>
+    <jaxrs:inInterceptors>
+        <ref bean="authCltIn" />
+        <ref bean="logCltIn" />
+    </jaxrs:inInterceptors>
+</jaxrs:client>
 ```
