@@ -35,7 +35,9 @@
 
 ## Spring server configuration
 
-### Declaring client which can access on the different Restful/HTTP WS methods
+### Declaring clients
+
+Warn : the name of the CustomBasicAuth is important.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
