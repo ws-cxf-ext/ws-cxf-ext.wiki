@@ -3,6 +3,7 @@
 * [Table of content](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Contributions#table-of-content)
 * [Importing the project with Eclipse](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Contributions#importing-the-project-with-eclipse)
 * [Maven deployment](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Contributions#maven-deployment)
+* [Continuous integration](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Contributions#continuous-integration)
 
 # Importing the project with Eclipse
 
@@ -39,3 +40,7 @@ Then, you must add or edit your .m2/settings.xml file as follows:
 Then, you can checkout the project and launch the following maven goals:
 
     mvn deploy
+
+# Continuous integration
+
+Jenkins : http://comwork.io/jenkins
