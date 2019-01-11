@@ -216,3 +216,23 @@ Note : the names of the interceptors and handlers beans are significant.
     </jaxrs:inInterceptors>
 </jaxrs:client>
 ```
+
+## Use OpenFeign as client
+
+If you want to use OpenFeign instead of CXF as Restful client library, you can use the `org.ws.cxf.ext.feign.FeignClientAuthenticationInterceptor`.
+
+Example using a Spring bean:
+
+```java
+@Value("${ws.appid.auth}")
+private String appid; // client1-readandwrite-secret for example
+
+@Value("${ws.env.auth}")
+private String env; // production for example
+
+// ...
+
+MyJaxRsInterface api = new Feign.Builder().interceptors(Arrays.asList(new FeignClientAuthenticationInterceptor(url, appid, env)))
+// ... encoder, decoder, http client choosen, requestion options with timeouts...
+.target(MyJaxRsInterface.class, url); // Url is the server url as String like http://localhost:8082/api for example
+```
