@@ -14,6 +14,7 @@
         - [Client application properties](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#client-application-properties)
         - [Importing client interceptors](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#importing-client-interceptors)
         - [Attach client interceptors](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#attach-client-interceptors)
+    + [Use OpenFeign as client](https://github.com/ws-cxf-ext/ws-cxf-ext/wiki/Getting-started#use-openfeign-as-client)
 
 # Installation with maven
 
@@ -230,9 +231,12 @@ private String appid; // client1-readandwrite-secret for example
 @Value("${ws.env.auth}")
 private String env; // production for example
 
+@Value("${api.url}")
+private String url; // url is the server url as String like http://localhost:8082/api for example
+
 // ...
 
 MyJaxRsInterface api = new Feign.Builder().interceptors(Arrays.asList(new FeignClientAuthenticationInterceptor(url, appid, env)))
 // ... encoder, decoder, http client choosen, requestion options with timeouts...
-.target(MyJaxRsInterface.class, url); // Url is the server url as String like http://localhost:8082/api for example
+.target(MyJaxRsInterface.class, url);
 ```
